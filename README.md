@@ -1,6 +1,6 @@
 # Sa.To Green Energy — Water Credit Landing
 
-Landing page corporativa del Programa Water Credit: tratamiento avanzado, reutilización de agua industrial y Water Credits certificados.
+Landing page corporativa del Programa Water Credit: tratamiento avanzado, reutilización de agua industrial y Water Credits certificados. 
 
 ## Stack
 
