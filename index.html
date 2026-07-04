@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sa.To Green Energy — El agua industrial es tu activo estratégico</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          display: ['Sora', 'sans-serif'],
+        },
+        colors: {
+          teal: {
+            50:'#e6faf5',100:'#b3f0e0',200:'#80e6cb',300:'#4ddbb6',
+            400:'#1dcfa0',500:'#0fb98c',600:'#0a8f6c',700:'#08694f',
+            800:'#054936',900:'#032b1f'
+          },
+          navy: {
+            50:'#eaf6f3',100:'#c9dbd5',200:'#a9c4bc',300:'#8aaca3',
+            400:'#6b948a',500:'#517a70',600:'#3d5f57',700:'#2c463f',
+            800:'#16332c',900:'#0e241f',950:'#070f0d'
+          },
+          gold: {
+            50:'#fdf6e8',100:'#fae7be',200:'#f6d68e',300:'#f2c55e',
+            400:'#eeb43a',500:'#d99a22',600:'#b37a16',700:'#8c5f10',
+            800:'#63430a',900:'#3d2905'
+          }
+        },
+        boxShadow: {
+          glow: '0 0 60px -15px rgba(29,207,160,0.35)'
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#070f0d; }
+  .reveal { opacity:0; transform: translateY(48px); }
+  .reveal.in { opacity:1; transform: translateY(0); transition: opacity .9s cubic-bezier(.16,.84,.44,1), transform .9s cubic-bezier(.16,.84,.44,1); }
+  .reveal-left { opacity:0; transform: translateX(-60px); }
+  .reveal-left.in { opacity:1; transform: translateX(0); transition: opacity .8s cubic-bezier(.16,.84,.44,1), transform .8s cubic-bezier(.16,.84,.44,1); }
+  .reveal-right { opacity:0; transform: translateX(60px); }
+  .reveal-right.in { opacity:1; transform: translateX(0); transition: opacity .8s cubic-bezier(.16,.84,.44,1), transform .8s cubic-bezier(.16,.84,.44,1); }
+  .grid-pattern {
+    background-image: linear-gradient(rgba(29,207,160,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(29,207,160,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .dot { width:8px; height:8px; border-radius:9999px; background:rgba(255,255,255,0.25); transition: all .3s; }
+  .dot.active { background:#1dcfa0; transform: scale(1.5); box-shadow: 0 0 10px rgba(29,207,160,0.7); }
+  .btn-primary { transition: transform .35s cubic-bezier(.16,.84,.44,1), box-shadow .35s, background-color .25s; }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 0 80px -10px rgba(29,207,160,0.55); }
+  .btn-primary:active { transform: translateY(0) scale(0.97); }
+  .btn-ghost { transition: transform .35s cubic-bezier(.16,.84,.44,1), border-color .25s, color .25s; }
+  .btn-ghost:hover { transform: translateY(-3px); }
+  .pain-card { transition: transform .5s cubic-bezier(.16,.84,.44,1), border-color .4s, box-shadow .5s; }
+  .pain-card:hover { transform: translateY(-6px); border-color: rgba(29,207,160,0.35); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6), 0 0 40px -20px rgba(29,207,160,0.3); }
+  .benefit-row { transition: transform .4s cubic-bezier(.16,.84,.44,1), box-shadow .4s; }
+  .benefit-row:hover { transform: translateX(6px) scale(1.01); box-shadow: 0 12px 40px -18px rgba(0,0,0,0.55); }
+  #hero-logo { opacity:0; }
+  .parallax-bg { will-change: transform; }
+  .wiz-in { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:0.6rem; padding:0.8rem 1rem; color:#fff; outline:none; width:100%; }
+  .wiz-in::placeholder { color:#8aaca3; }
+  .wiz-in:focus { border-color:#1dcfa0; }
+  .wiz-in option { background:#0e241f; color:#eaf6f3; }
+  .wiz-in.invalid { border-color:#e24b4a; box-shadow:0 0 0 3px rgba(226,75,74,0.15); }
+  .wiz-chk { display:flex; align-items:center; gap:0.6rem; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:0.6rem; padding:0.65rem 0.9rem; cursor:pointer; transition:border-color .25s; }
+  .wiz-chk:hover { border-color:rgba(29,207,160,0.4); }
+  .wiz-chk input { accent-color:#1dcfa0; width:16px; height:16px; }
+  .wiz-step { animation: wizIn .45s cubic-bezier(.16,.84,.44,1); }
+  @keyframes wizIn { from { opacity:0; transform:translateX(28px); } to { opacity:1; transform:translateX(0); } }
+  #wizard-overlay.open { display:flex; }
+  #wizard-panel { animation: panelIn .5s cubic-bezier(.16,.84,.44,1); }
+  @keyframes panelIn { from { opacity:0; transform:translateY(30px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+  .float-p { position:absolute; bottom:-10px; width:5px; height:5px; border-radius:50%; background:rgba(140,230,220,0.45); box-shadow:0 0 8px rgba(140,230,220,0.5); animation: floatUp 12s linear infinite; pointer-events:none; z-index:5; }
+  @keyframes floatUp { 0% { transform:translateY(0) translateX(0); opacity:0; } 10% { opacity:.7; } 55% { transform:translateY(-45vh) translateX(14px); } 85% { opacity:.25; } 100% { transform:translateY(-88vh) translateX(-8px); opacity:0; } }
+  input, select { transition: border-color .3s, box-shadow .3s, transform .3s; }
+  input:focus, select:focus { box-shadow: 0 0 0 3px rgba(29,207,160,0.18); transform: translateY(-1px); }
+  ::-webkit-scrollbar { width:8px; }
+  ::-webkit-scrollbar-track { background:#0e241f; }
+  ::-webkit-scrollbar-thumb { background:#2c463f; border-radius:4px; }
+  #progress-bar { box-shadow: 0 0 12px rgba(29,207,160,0.7), 0 0 4px rgba(29,207,160,0.9); }
+  .btn-primary { position:relative; overflow:hidden; }
+  .btn-primary::after { content:''; position:absolute; top:0; bottom:0; left:-80%; width:50%; background:linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.35) 50%, transparent 80%); transform:skewX(-20deg); animation: btnSheen 5.5s ease-in-out infinite; pointer-events:none; }
+  @keyframes btnSheen { 0%, 74% { left:-80%; } 88% { left:130%; } 100% { left:130%; } }
+  #drop-media .rounded-full.overflow-hidden::after { content:''; position:absolute; inset:0; border-radius:9999px; background:linear-gradient(125deg, transparent 42%, rgba(255,255,255,0.10) 50%, transparent 58%); background-size:280% 280%; animation: dropSheen 7s ease-in-out infinite; pointer-events:none; }
+  @keyframes dropSheen { 0%, 55% { background-position: 120% 120%; } 80% { background-position: -30% -30%; } 100% { background-position: -30% -30%; } }
+  .counter { text-shadow: 0 0 24px rgba(29,207,160,0.35); }
+  .dot:hover { transform: scale(1.35); background: rgba(29,207,160,0.6); }
+  #hero-logo { transition: filter .4s, transform .4s; }
+  #hero-logo:hover { transform: scale(1.03); }
+  .pain-card, .solution-card { transform-style: preserve-3d; will-change: transform; }
+  .wiz-in:focus { transform: translateY(-1px); }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-primary::after, #drop-media .rounded-full.overflow-hidden::after, .float-p { animation: none !important; }
+    .reveal, .reveal-left, .reveal-right { opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body class="font-sans text-white antialiased">
+
+<div id="progress-bar" class="fixed top-0 left-0 h-1 bg-teal-400 z-50" style="width:0%"></div>
+
+<nav id="dots-nav" class="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex flex-col gap-4">
+</nav>
+
+<div id="drop-layer" class="fixed z-20 hidden lg:block pointer-events-none" style="top:50%; right:8%; transform:translateY(-50%); width:340px;">
+  <div id="drop-inner" class="flex flex-col items-center">
+    <div id="drop-media" class="relative" style="width:340px; height:340px;">
+      <div class="absolute inset-8 rounded-full bg-teal-500/20 blur-[60px]"></div>
+      <svg viewBox="0 0 340 340" class="absolute inset-0 w-full h-full">
+        <circle cx="170" cy="170" r="160" fill="none" stroke="#2c463f" stroke-width="2"/>
+        <circle id="solution-ring" cx="170" cy="170" r="160" fill="none" stroke="#1dcfa0" stroke-width="3" stroke-linecap="round" stroke-dasharray="1006" stroke-dashoffset="1006" transform="rotate(-90 170 170)"/>
+      </svg>
+      <div class="absolute rounded-full overflow-hidden" style="inset:14px; box-shadow: inset 0 0 40px rgba(0,0,0,0.45);">
+        <img id="drop-photo" src="assets/droplet-hero.png" alt="Gota de agua macro"
+             class="w-full h-full object-cover"
+             style="object-position:50% 42%; transform:scale(1.05);">
+      </div>
+    </div>
+    <div class="mt-4 flex items-center gap-2 bg-navy-900/70 border border-white/10 rounded-full px-4 py-2 backdrop-blur">
+      <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+      <span class="text-xs tracking-widest uppercase text-navy-200">Hasta el</span>
+      <span class="font-display font-bold text-teal-400 text-sm">99,9% de pureza</span>
+    </div>
+  </div>
+</div>
+
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <canvas id="water-canvas" class="absolute inset-0 w-full h-full"></canvas>
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 80% 60% at 50% 45%, rgba(4,16,28,0.55) 0%, rgba(4,16,28,0.25) 60%, transparent 100%);"></div>
+  <div class="absolute inset-0" style="background: linear-gradient(to bottom, rgba(4,16,28,0.3) 0%, transparent 30%, transparent 70%, #070f0d 100%);"></div>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 w-full lg:grid lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-8">
+    <div class="text-center lg:text-left">
+      <img id="hero-logo" src="assets/sato-logo.png" alt="Sa.To Green Energy" class="h-14 md:h-16 w-auto mx-auto lg:mx-0 mb-8 rounded-lg">
+      <span class="reveal inline-block text-teal-400 text-sm font-medium tracking-widest uppercase mb-6 border border-teal-400/30 rounded-full px-4 py-1.5">Sa.To Green Energy · Agua industrial</span>
+      <h1 class="reveal font-display text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Tu agua industrial no es un residuo. Es un <span class="text-teal-400">activo estratégico</span>
+      </h1>
+      <p class="reveal text-lg md:text-xl text-navy-200 max-w-2xl mx-auto lg:mx-0 mb-10">
+        Tratamiento avanzado, reutilización y Water Credits certificados para toda el agua de tu planta: menos captación, cumplimiento normativo garantizado, valor ESG demostrable y una nueva línea de ingresos.
+      </p>
+      <div class="reveal flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+        <a href="#cta" class="btn-primary w-full sm:w-auto bg-teal-400 hover:bg-teal-300 text-navy-950 font-semibold px-8 py-4 rounded-lg shadow-glow">Solicita el análisis gratuito de tu planta</a>
+        <a href="#pain" class="btn-ghost w-full sm:w-auto text-navy-200 hover:text-white font-medium px-8 py-4 rounded-lg border border-white/15 hover:border-white/30">Descubre cómo funciona ↓</a>
+      </div>
+    </div>
+    <div class="hidden lg:block h-[560px]"></div>
+  </div>
+  <div class="reveal absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-navy-300">
+    <span class="text-xs tracking-widest uppercase">Desliza</span>
+    <div class="w-px h-10 bg-gradient-to-b from-teal-400 to-transparent"></div>
+  </div>
+</section>
+
+<section id="pain" class="relative py-32 px-6 bg-navy-950 overflow-hidden">
+  <div class="parallax-bg absolute inset-x-0" style="top:-12%; bottom:-12%;">
+    <img src="assets/bg-pain.png" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 bg-navy-950/72"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-900"></div>
+  <span class="float-p" style="left:12%; animation-delay:0s;"></span>
+  <span class="float-p" style="left:32%; animation-delay:3.5s;"></span>
+  <span class="float-p" style="left:58%; animation-delay:1.8s;"></span>
+  <span class="float-p" style="left:81%; animation-delay:5s;"></span>
+  <div class="relative z-10 max-w-5xl mx-auto">
+    <div class="reveal text-center mb-16">
+      <span class="text-teal-400 text-sm font-medium tracking-widest uppercase">El problema</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4">Está erosionando tus márgenes, en silencio</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="reveal pain-card bg-navy-950/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+        <svg class="w-8 h-8 text-teal-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 2c4 5 6 8.5 6 12a6 6 0 11-12 0c0-3.5 2-7 6-12z"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Consumo hídrico en aumento</h3>
+        <p class="text-navy-300">Costes de captación y vertido fuera de control, sin palanca para invertir la tendencia.</p>
+      </div>
+      <div class="reveal pain-card bg-navy-950/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+        <svg class="w-8 h-8 text-teal-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Vertidos fuera de norma</h3>
+        <p class="text-navy-300">Riesgo de sanciones y parada de planta en cada inspección ambiental.</p>
+      </div>
+      <div class="reveal pain-card bg-navy-950/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+        <svg class="w-8 h-8 text-teal-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095.513l-1.41-.513M5.106 17.785l1.15-.964m11.49.964l-1.15-.964M7.5 4.21l.94 1.526M16.06 4.21l-.94 1.526M12 3.023v1.5"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Agua de proceso desperdiciada</h3>
+        <p class="text-navy-300">Refrigeración, lavado, producción: cada ciclo vierte agua que podría recuperarse.</p>
+      </div>
+      <div class="reveal pain-card bg-navy-950/60 backdrop-blur-xl border border-white/10 rounded-2xl p-8">
+        <svg class="w-8 h-8 text-teal-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3l18 18"/></svg>
+        <h3 class="font-semibold text-lg mb-2">Cero visibilidad y valor ESG perdido</h3>
+        <p class="text-navy-300">Sin datos ni certificación, el agua recuperable no genera valor ni reporta en tu ESG.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution" class="relative bg-navy-900" style="height:300vh;">
+  <div class="sticky top-0 h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 grid-pattern opacity-40"></div>
+    <div id="solution-stage" class="relative z-10 max-w-5xl mx-auto px-6 w-full h-[86vh] flex flex-col gap-3 py-4">
+
+      <div class="solution-card relative flex-1 rounded-2xl overflow-hidden border border-white/10 transition-all duration-500" data-step="0">
+        <img src="assets/step1-pipe.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/45 to-transparent"></div>
+        <div class="relative z-10 h-full flex items-center px-6 md:px-10">
+          <div class="flex items-start gap-4 max-w-sm">
+            <div class="step-num shrink-0 w-9 h-9 rounded-full bg-navy-800 border border-white/10 flex items-center justify-center font-semibold text-sm transition-all">1</div>
+            <div>
+              <p class="font-display font-bold text-xl mb-1">Captación</p>
+              <p class="text-sm text-navy-200">Interceptamos el agua de proceso antes de que se convierta en vertido</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-card relative flex-1 rounded-2xl overflow-hidden border border-white/10 transition-all duration-500" data-step="1">
+        <img src="assets/step2-treatment.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/45 to-transparent"></div>
+        <div class="relative z-10 h-full flex items-center px-6 md:px-10">
+          <div class="flex items-start gap-4 max-w-sm">
+            <div class="step-num shrink-0 w-9 h-9 rounded-full bg-navy-800 border border-white/10 flex items-center justify-center font-semibold text-sm transition-all">2</div>
+            <div>
+              <p class="font-display font-bold text-xl mb-1">Tratamiento avanzado</p>
+              <p class="text-sm text-navy-200">Filtración, ósmosis y módulos a medida: de agua contaminada a agua de proceso</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-card relative flex-1 rounded-2xl overflow-hidden border border-white/10 transition-all duration-500" data-step="2">
+        <img src="assets/step3-card.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/45 to-transparent"></div>
+        <div class="relative z-10 h-full flex items-center px-6 md:px-10">
+          <div class="flex items-start gap-4 max-w-sm">
+            <div class="step-num shrink-0 w-9 h-9 rounded-full bg-navy-800 border border-white/10 flex items-center justify-center font-semibold text-sm transition-all">3</div>
+            <div>
+              <p class="font-display font-bold text-xl mb-1">Reúso y Water Credit</p>
+              <p class="text-sm text-navy-300">El agua vuelve al ciclo productivo y genera Water Credits certificados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="drop-trail-2" class="absolute z-20 pointer-events-none hidden md:block" style="left:62%; top:4%; width:16px; margin-left:14px; opacity:0;">
+        <svg viewBox="0 0 16 22" class="w-full"><path d="M8 1 C8 1 3 9 3 14 a5 5 0 0 0 10 0 C13 9 8 1 8 1 Z" fill="rgba(180,230,240,0.35)"/></svg>
+      </div>
+      <div id="drop-trail-1" class="absolute z-20 pointer-events-none hidden md:block" style="left:62%; top:4%; width:22px; margin-left:11px; opacity:0;">
+        <svg viewBox="0 0 22 30" class="w-full"><path d="M11 1 C11 1 4 12 4 19 a7 7 0 0 0 14 0 C18 12 11 1 11 1 Z" fill="rgba(190,235,245,0.45)"/></svg>
+      </div>
+      <div id="journey-drop" class="absolute z-30 pointer-events-none hidden md:block" style="left:62%; top:4%; width:46px;">
+        <svg viewBox="0 0 46 62" class="w-full">
+          <defs>
+            <linearGradient id="jdGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.65)"/>
+              <stop offset="40%" stop-color="rgba(200,240,248,0.30)"/>
+              <stop offset="100%" stop-color="rgba(120,205,225,0.55)"/>
+            </linearGradient>
+            <radialGradient id="jdCore" cx="0.5" cy="0.68" r="0.55">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.30)"/>
+              <stop offset="60%" stop-color="rgba(190,240,250,0.10)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+          </defs>
+          <path d="M23 2 C23 2 9 25 9 40 a14 14 0 0 0 28 0 C37 25 23 2 23 2 Z" fill="url(#jdGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="1.1"/>
+          <path d="M23 2 C23 2 9 25 9 40 a14 14 0 0 0 28 0 C37 25 23 2 23 2 Z" fill="url(#jdCore)"/>
+          <ellipse cx="17" cy="36" rx="3.2" ry="8" fill="rgba(255,255,255,0.75)" transform="rotate(-16 17 36)"/>
+          <circle cx="29" cy="46" r="2.4" fill="rgba(255,255,255,0.55)"/>
+          <ellipse cx="23" cy="52" rx="7" ry="2.4" fill="rgba(255,255,255,0.25)"/>
+        </svg>
+      </div>
+      <div id="drop-splash" class="absolute z-30 pointer-events-none hidden md:block" style="left:62%; bottom:7%; width:96px; height:30px; margin-left:-25px; opacity:0;">
+        <div class="absolute inset-0 border-2 border-teal-300/70" style="border-radius:50%;"></div>
+        <div class="absolute border border-teal-200/50" style="inset:22% 15%; border-radius:50%;"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="benefits" class="relative py-32 px-6 bg-navy-950 overflow-hidden">
+  <div class="parallax-bg absolute inset-x-0" style="top:-12%; bottom:-12%;">
+    <img src="assets/bg-benefits.png" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 bg-navy-950/78"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-900 via-transparent to-navy-950"></div>
+  <div class="relative z-10 max-w-4xl mx-auto">
+    <div class="reveal text-center mb-10">
+      <span class="text-teal-400 text-sm font-medium tracking-widest uppercase">Tratar · Reutilizar · Valorizar</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4">Cada función impacta directamente en tu cuenta de resultados</h2>
+      <p class="text-navy-200 mt-4 max-w-2xl mx-auto">Un modelo integrado que transforma el ciclo del agua de un centro de costes a una palanca de creación de valor.</p>
+    </div>
+    <div class="reveal grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
+      <div class="bg-navy-950/70 backdrop-blur-xl border border-white/15 rounded-2xl p-6 text-center">
+        <p class="font-display text-3xl font-bold text-teal-400">70%</p>
+        <p class="text-sm text-navy-100 mt-1">de la demanda hídrica cubierta con agua regenerada</p>
+      </div>
+      <div class="bg-navy-950/70 backdrop-blur-xl border border-white/15 rounded-2xl p-6 text-center">
+        <p class="font-display text-3xl font-bold text-teal-400">−1/3</p>
+        <p class="text-sm text-navy-100 mt-1">de reducción media en los costes de vertido</p>
+      </div>
+      <div class="bg-navy-950/70 backdrop-blur-xl border border-gold-400/30 rounded-2xl p-6 text-center">
+        <p class="font-display text-3xl font-bold text-gold-400">0,50–3,70 €</p>
+        <p class="text-sm text-navy-100 mt-1">de valor por cada m³ reutilizado en Water Credits</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div class="reveal-left benefit-row flex flex-col md:flex-row items-stretch gap-px bg-white/10 rounded-xl overflow-hidden">
+        <div class="flex-1 bg-navy-950/80 backdrop-blur-lg p-6"><p class="text-sm text-navy-400 mb-1">Funcionalidad</p><p class="font-semibold">Sistema modular, instalación sin parar la producción</p></div>
+        <div class="flex-1 bg-navy-900/85 backdrop-blur-lg p-6"><p class="text-sm text-teal-400 mb-1">Beneficio</p><p class="font-semibold">Cero interrupciones operativas</p></div>
+      </div>
+      <div class="reveal-right benefit-row flex flex-col md:flex-row items-stretch gap-px bg-white/10 rounded-xl overflow-hidden">
+        <div class="flex-1 bg-navy-950/80 backdrop-blur-lg p-6"><p class="text-sm text-navy-400 mb-1">Funcionalidad</p><p class="font-semibold">Recuperación y reúso del agua de proceso — economía circular</p></div>
+        <div class="flex-1 bg-navy-900/85 backdrop-blur-lg p-6"><p class="text-sm text-teal-400 mb-1">Beneficio</p><p class="font-semibold">Hasta un 70% menos de captación</p></div>
+      </div>
+      <div class="reveal-left benefit-row flex flex-col md:flex-row items-stretch gap-px bg-white/10 rounded-xl overflow-hidden">
+        <div class="flex-1 bg-navy-950/80 backdrop-blur-lg p-6"><p class="text-sm text-navy-400 mb-1">Funcionalidad</p><p class="font-semibold">Monitoreo IoT en tiempo real</p></div>
+        <div class="flex-1 bg-navy-900/85 backdrop-blur-lg p-6"><p class="text-sm text-teal-400 mb-1">Beneficio</p><p class="font-semibold">Cumplimiento normativo 24/7, cero sorpresas</p></div>
+      </div>
+      <div class="reveal-right benefit-row flex flex-col md:flex-row items-stretch gap-px bg-gold-400/10 rounded-xl overflow-hidden border border-gold-400/20">
+        <div class="flex-1 bg-navy-950/80 backdrop-blur-lg p-6 flex items-center gap-4">
+          <img src="assets/water-credit-mascot-cgi.png" alt="Water Credit" class="w-16 h-16 rounded-lg object-cover shrink-0">
+          <div>
+            <p class="text-sm text-navy-400 mb-1">Funcionalidad</p>
+            <p class="font-semibold"><span class="text-gold-400">Water Credits</span> certificados y auditables</p>
+          </div>
+        </div>
+        <div class="flex-1 bg-navy-900/85 backdrop-blur-lg p-6"><p class="text-sm text-gold-400 mb-1">Beneficio</p><p class="font-semibold">Nueva línea de ingresos y valor ESG demostrable</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" class="relative py-32 px-6 bg-navy-900 overflow-hidden">
+  <div class="parallax-bg absolute inset-x-0" style="top:-12%; bottom:-12%;">
+    <img src="assets/bg-proof.png" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 bg-navy-900/80"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-950"></div>
+  <div class="relative z-10 max-w-5xl mx-auto">
+    <div class="reveal text-center mb-16">
+      <span class="text-teal-400 text-sm font-medium tracking-widest uppercase">Prueba social</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-4">Plantas que ya convirtieron su agua en valor</h2>
+    </div>
+    <div class="reveal flex flex-col items-center gap-4 mb-16">
+      <p class="text-xs tracking-widest uppercase text-navy-400">Diseñado y certificado por</p>
+      <img src="assets/sato-logo.png" alt="Sa.To Green Energy" class="h-16 md:h-20 w-auto">
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mb-16">
+      <div class="reveal text-center">
+        <p class="counter font-display text-4xl font-bold text-teal-400" data-target="2400000" data-live-rate="12000">0</p>
+        <p class="text-navy-300 mt-2">m³ de agua recuperada <span class="text-teal-400/70">· en vivo</span></p>
+      </div>
+      <div class="reveal text-center">
+        <p class="counter font-display text-4xl font-bold text-gold-400" data-target="70">0</p>
+        <p class="text-navy-300 mt-2">% de reducción de costes</p>
+      </div>
+      <div class="reveal text-center">
+        <p class="counter font-display text-4xl font-bold text-teal-400" data-target="35">0</p>
+        <p class="text-navy-300 mt-2">plantas activas</p>
+      </div>
+    </div>
+    <blockquote class="reveal max-w-2xl mx-auto text-center border-t border-white/10 pt-10">
+      <p class="text-xl text-navy-100 mb-4">"Una planta que reutiliza 200.000 m³ al año durante 20 años genera entre <span class="text-gold-400 font-semibold">1,4 y 1,9 millones de euros</span> en Water Credits — además del ahorro directo en captación y vertido."</p>
+      <footer class="text-navy-400 text-sm">Modelo Water Credit · Sa.To Green Energy</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section id="cta" class="relative py-32 px-6 bg-navy-950 overflow-hidden">
+  <div class="parallax-bg absolute inset-x-0" style="top:-12%; bottom:-12%;">
+    <img src="assets/bg-cta.png" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 bg-navy-950/62"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-transparent to-navy-950/40"></div>
+  <span class="float-p" style="left:18%; animation-delay:1s;"></span>
+  <span class="float-p" style="left:48%; animation-delay:4s;"></span>
+  <span class="float-p" style="left:74%; animation-delay:2.2s;"></span>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-teal-400/15 rounded-full blur-[140px]"></div>
+  <div class="relative z-10 max-w-3xl mx-auto text-center">
+    <h2 class="reveal font-display text-3xl md:text-5xl font-bold mb-6">Tu planta puede empezar a generar valor con el agua que hoy vierte</h2>
+    <p class="reveal text-lg text-navy-100 mb-12">Análisis gratuito, sin compromiso. Un ingeniero de Sa.To te dice cuánto puedes recuperar en 48h.</p>
+    <form id="cta-form" class="reveal grid sm:grid-cols-2 gap-4 max-w-xl mx-auto text-left bg-white/[0.05] backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+      <input required name="nome" type="text" placeholder="Nombre y apellidos" class="bg-white/10 border border-white/20 rounded-lg px-4 py-3 placeholder-navy-200 focus:outline-none focus:border-teal-400">
+      <input required name="azienda" type="text" placeholder="Empresa" class="bg-white/10 border border-white/20 rounded-lg px-4 py-3 placeholder-navy-200 focus:outline-none focus:border-teal-400">
+      <input required name="email" type="email" placeholder="Email corporativo" class="bg-white/10 border border-white/20 rounded-lg px-4 py-3 placeholder-navy-200 focus:outline-none focus:border-teal-400">
+      <select required name="settore" class="bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-navy-200 focus:outline-none focus:border-teal-400">
+        <option value="" disabled selected>Sector</option>
+        <option>Refrigeración</option>
+        <option>Alimentario</option>
+        <option>Química</option>
+        <option>Industria general</option>
+        <option>Otro</option>
+      </select>
+      <button type="submit" class="sm:col-span-2 bg-teal-400 hover:bg-teal-300 text-navy-950 font-semibold px-8 py-4 rounded-lg transition shadow-glow">Reserva una llamada con un ingeniero de Sa.To</button>
+    </form>
+    <p id="form-success" class="hidden text-teal-300 mt-6">Solicitud enviada. Te contactamos en 48h.</p>
+    <button id="open-wizard-cta" class="reveal btn-ghost mt-8 inline-flex items-center gap-2 text-teal-300 hover:text-teal-200 font-medium px-6 py-3 rounded-lg border border-teal-400/30 hover:border-teal-400/60 bg-white/[0.03] backdrop-blur">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+      Ficha de inscripción · Programa Water Credit
+    </button>
+  </div>
+</section>
+
+<button id="open-wizard" class="fixed top-4 right-6 z-50 btn-primary bg-teal-400 hover:bg-teal-300 text-navy-950 font-semibold px-5 py-2.5 rounded-full shadow-glow text-sm">Contáctanos</button>
+
+<div id="wizard-overlay" class="fixed inset-0 z-[70] hidden items-center justify-center p-4" style="background:rgba(4,12,10,0.75); backdrop-filter: blur(10px);">
+  <div id="wizard-panel" class="relative w-full max-w-2xl max-h-[92vh] flex flex-col bg-navy-900/80 backdrop-blur-2xl border border-white/15 rounded-3xl overflow-hidden shadow-2xl" style="box-shadow: 0 40px 120px -30px rgba(0,0,0,0.8), 0 0 60px -20px rgba(29,207,160,0.25);">
+    <div class="flex items-center justify-between px-6 md:px-8 pt-6 pb-4 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <img src="assets/sato-logo.png" alt="Sa.To" class="h-8 w-auto rounded">
+        <div>
+          <p class="font-display font-bold text-sm leading-tight">Ficha de inscripción</p>
+          <p class="text-xs text-navy-300">Programa Water Credit</p>
+        </div>
+      </div>
+      <button id="wizard-close" aria-label="Cerrar" class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-navy-200 hover:text-white hover:border-white/40 transition">✕</button>
+    </div>
+    <div class="px-6 md:px-8 pt-4">
+      <div class="flex items-center justify-between mb-2">
+        <p id="wiz-step-label" class="text-xs tracking-widest uppercase text-teal-400">Paso 1 de 7 · Empresa</p>
+        <p id="wiz-pct" class="text-xs text-navy-300">14%</p>
+      </div>
+      <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="wiz-bar" class="h-full bg-teal-400 rounded-full transition-all duration-500" style="width:14%"></div>
+      </div>
+    </div>
+    <form id="wizard-form" class="flex-1 overflow-y-auto px-6 md:px-8 py-6" novalidate>
+      <div class="wiz-step" data-title="Empresa">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input required name="razon_social" placeholder="Razón social *" class="wiz-in sm:col-span-2">
+          <input required name="cuit_cif" placeholder="CUIT / CIF / NIF *" class="wiz-in">
+          <select required name="sector" class="wiz-in">
+            <option value="" disabled selected>Sector *</option>
+            <option>Alimentario</option><option>Refrigeración</option><option>Química</option><option>Textil</option><option>Papel y celulosa</option><option>Agroindustria</option><option>Metalúrgica</option><option>Industria general</option><option>Otro</option>
+          </select>
+          <input required name="direccion" placeholder="Dirección *" class="wiz-in sm:col-span-2">
+          <input required name="ciudad" placeholder="Ciudad / Provincia *" class="wiz-in">
+          <input required name="pais" placeholder="País *" class="wiz-in">
+          <input name="web" placeholder="Sitio web" class="wiz-in sm:col-span-2">
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Referente">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input required name="ref_nombre" placeholder="Nombre completo *" class="wiz-in sm:col-span-2">
+          <input required name="ref_cargo" placeholder="Cargo *" class="wiz-in">
+          <input required name="ref_email" type="email" placeholder="Email corporativo *" class="wiz-in">
+          <input required name="ref_tel" placeholder="Teléfono *" class="wiz-in sm:col-span-2">
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Planta">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input required name="planta_ubicacion" placeholder="Ubicación de la planta *" class="wiz-in sm:col-span-2">
+          <input name="planta_superficie" type="number" min="0" placeholder="Superficie (m²)" class="wiz-in">
+          <input name="planta_empleados" type="number" min="0" placeholder="N.º de empleados" class="wiz-in">
+          <input name="planta_turnos" placeholder="Días y turnos de operación" class="wiz-in sm:col-span-2">
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Consumo de agua">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <select required name="fuente_agua" class="wiz-in sm:col-span-2">
+            <option value="" disabled selected>Fuente principal de agua *</option>
+            <option>Red municipal</option><option>Pozo propio</option><option>Agua superficial</option><option>Mixta</option>
+          </select>
+          <input required name="consumo_anual" type="number" min="0" placeholder="Consumo anual (m³) *" class="wiz-in">
+          <input name="coste_agua" type="number" min="0" placeholder="Coste anual del agua (€)" class="wiz-in">
+          <input name="vertido_anual" type="number" min="0" placeholder="Vertido anual (m³)" class="wiz-in">
+          <input name="coste_vertido" type="number" min="0" placeholder="Coste anual de vertido (€)" class="wiz-in">
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Recuperación y reúso">
+        <div class="space-y-4">
+          <select required name="recupera_actualmente" class="wiz-in w-full">
+            <option value="" disabled selected>¿Recupera agua actualmente? *</option>
+            <option>Sí</option><option>No</option>
+          </select>
+          <input name="pct_recuperado" type="number" min="0" max="100" placeholder="% de agua recuperada (si aplica)" class="wiz-in w-full">
+          <p class="text-sm text-navy-300">Usos previstos del agua regenerada:</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-sm">
+            <label class="wiz-chk"><input type="checkbox" name="uso[]" value="Torres de refrigeración"> Torres de refrigeración</label>
+            <label class="wiz-chk"><input type="checkbox" name="uso[]" value="Lavados técnicos"> Lavados técnicos</label>
+            <label class="wiz-chk"><input type="checkbox" name="uso[]" value="Riego"> Riego</label>
+            <label class="wiz-chk"><input type="checkbox" name="uso[]" value="Líneas de producción"> Líneas de producción</label>
+            <label class="wiz-chk"><input type="checkbox" name="uso[]" value="Otros"> Otros</label>
+          </div>
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Tecnología instalada">
+        <div class="space-y-4">
+          <p class="text-sm text-navy-300">Tratamientos existentes en planta:</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-sm">
+            <label class="wiz-chk"><input type="checkbox" name="tec[]" value="Pretratamiento / DAF"> Pretratamiento / DAF</label>
+            <label class="wiz-chk"><input type="checkbox" name="tec[]" value="Biológico MBR/MBBR"> Biológico MBR / MBBR</label>
+            <label class="wiz-chk"><input type="checkbox" name="tec[]" value="Terciario UV/Ozono"> Terciario UV / Ozono</label>
+            <label class="wiz-chk"><input type="checkbox" name="tec[]" value="Ósmosis inversa"> Ósmosis inversa</label>
+            <label class="wiz-chk"><input type="checkbox" name="tec[]" value="Ninguno"> Ninguno</label>
+          </div>
+          <select name="monitoreo" class="wiz-in w-full">
+            <option value="" disabled selected>¿Monitorización en tiempo real?</option>
+            <option>Sí</option><option>No</option><option>Parcial</option>
+          </select>
+        </div>
+      </div>
+      <div class="wiz-step hidden" data-title="Documentos y mensaje">
+        <div class="space-y-4">
+          <label class="block border-2 border-dashed border-white/20 hover:border-teal-400/50 rounded-2xl p-6 text-center cursor-pointer transition">
+            <input id="wiz-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls,.doc,.docx" class="hidden">
+            <svg class="w-8 h-8 mx-auto text-teal-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+            <p class="text-sm text-navy-200">Adjunta documentación <span class="text-teal-400">(PDF, imágenes, Excel, Word)</span></p>
+            <p id="wiz-files-list" class="text-xs text-navy-300 mt-2"></p>
+          </label>
+          <textarea name="mensaje" rows="4" placeholder="Mensaje final / información adicional" class="wiz-in w-full"></textarea>
+          <label class="wiz-chk text-sm"><input required type="checkbox" name="consent"> Acepto el tratamiento de mis datos para la evaluación técnica del programa Water Credit *</label>
+        </div>
+      </div>
+      <div id="wiz-success" class="hidden text-center py-8">
+        <div class="w-16 h-16 mx-auto rounded-full bg-teal-400/15 border border-teal-400/40 flex items-center justify-center mb-5">
+          <svg class="w-8 h-8 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5"/></svg>
+        </div>
+        <p class="font-display font-bold text-xl mb-2">Solicitud enviada correctamente</p>
+        <p class="text-navy-200 mb-5">Nuestro equipo técnico analizará la información y se pondrá en contacto con usted a la brevedad.</p>
+        <div class="inline-block bg-white/[0.05] border border-white/15 rounded-xl px-6 py-4 mb-5 text-left">
+          <p class="text-xs tracking-widest uppercase text-navy-300 mb-1">Protocolo digital</p>
+          <p id="wiz-protocol" class="font-display font-bold text-teal-400 text-lg">—</p>
+          <p id="wiz-timestamp" class="text-xs text-navy-300 mt-1">—</p>
+        </div>
+        <p id="wiz-mail-note" class="text-xs text-navy-300 mb-5"></p>
+        <button type="button" id="wiz-download" class="btn-primary bg-teal-400 hover:bg-teal-300 text-navy-950 font-semibold px-6 py-3 rounded-lg shadow-glow">Descargar protocolo en PDF</button>
+      </div>
+    </form>
+    <div id="wiz-footer" class="flex items-center justify-between gap-4 px-6 md:px-8 py-5 border-t border-white/10">
+      <button type="button" id="wiz-back" class="btn-ghost px-6 py-3 rounded-lg border border-white/15 text-navy-200 hover:text-white disabled:opacity-30" disabled>Atrás</button>
+      <button type="button" id="wiz-next" class="btn-primary bg-teal-400 hover:bg-teal-300 text-navy-950 font-semibold px-8 py-3 rounded-lg shadow-glow">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+  const canvas = document.getElementById('water-canvas');
+  const ctx = canvas.getContext('2d');
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  let W, H, t = 0, running = true;
+
+  function resize() {
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const particles = Array.from({ length: 60 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 0.6 + Math.random() * 1.8,
+    vy: 0.0002 + Math.random() * 0.0006,
+    vx: (Math.random() - 0.5) * 0.0002,
+    a: 0.15 + Math.random() * 0.35,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  const ripples = [];
+  function spawnRipple() {
+    ripples.push({ x: Math.random() * 0.8 + 0.1, y: 0.35 + Math.random() * 0.5, r: 0, max: 60 + Math.random() * 90, a: 0.35 });
+    setTimeout(spawnRipple, 1800 + Math.random() * 2600);
+  }
+  setTimeout(spawnRipple, 1200);
+
+  function wave(yBase, amp, len, speed, phase) {
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 8) {
+      const y = yBase
+        + Math.sin(x / len + t * speed + phase) * amp
+        + Math.sin(x / (len * 0.53) + t * speed * 1.4 + phase * 2) * amp * 0.45;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+  }
+
+  function draw() {
+    if (!running) return;
+    t += 0.016;
+
+    const bg = ctx.createLinearGradient(0, 0, W * 0.25, H);
+    bg.addColorStop(0, '#04101c');
+    bg.addColorStop(0.45, '#072d3a');
+    bg.addColorStop(0.8, '#0a4a52');
+    bg.addColorStop(1, '#0d6b66');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const lx = W * (0.5 + Math.sin(t * 0.11) * 0.08);
+    const light = ctx.createRadialGradient(lx, H * 0.12, 0, lx, H * 0.12, H * 0.85);
+    light.addColorStop(0, 'rgba(190,240,255,0.14)');
+    light.addColorStop(0.4, 'rgba(80,200,220,0.05)');
+    light.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 5; i++) {
+      const cx = W * ((0.15 + i * 0.19 + Math.sin(t * 0.13 + i * 1.7) * 0.06) % 1);
+      const cy = H * (0.25 + ((i * 0.17 + Math.cos(t * 0.09 + i * 2.3) * 0.05) % 0.6));
+      const cr = 90 + Math.sin(t * 0.4 + i) * 30 + i * 25;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr);
+      g.addColorStop(0, 'rgba(120,225,235,0.055)');
+      g.addColorStop(0.6, 'rgba(60,180,200,0.025)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - cr, cy - cr, cr * 2, cr * 2);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    const waveDefs = [
+      { yF: 0.72, amp: 14, len: 190, sp: 0.55, ph: 0, col: 'rgba(23,120,140,0.20)' },
+      { yF: 0.78, amp: 18, len: 150, sp: 0.75, ph: 2.1, col: 'rgba(29,175,185,0.16)' },
+      { yF: 0.85, amp: 22, len: 120, sp: 1.0, ph: 4.2, col: 'rgba(80,215,220,0.13)' },
+      { yF: 0.92, amp: 16, len: 95, sp: 1.3, ph: 1.3, col: 'rgba(160,240,245,0.10)' }
+    ];
+    waveDefs.forEach(w => {
+      wave(H * w.yF, w.amp, w.len, w.sp, w.ph);
+      ctx.fillStyle = w.col;
+      ctx.fill();
+    });
+
+    waveDefs.slice(1, 3).forEach(w => {
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 8) {
+        const y = H * w.yF
+          + Math.sin(x / w.len + t * w.sp + w.ph) * w.amp
+          + Math.sin(x / (w.len * 0.53) + t * w.sp * 1.4 + w.ph * 2) * w.amp * 0.45;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(200,250,255,0.10)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    });
+
+    particles.forEach(p => {
+      p.y -= p.vy; p.x += p.vx + Math.sin(t * 0.8 + p.ph) * 0.00015;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      const flicker = 0.7 + Math.sin(t * 2 + p.ph) * 0.3;
+      ctx.beginPath();
+      ctx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(190,245,250,' + (p.a * flicker).toFixed(3) + ')';
+      ctx.fill();
+    });
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 0.8; rp.a *= 0.985;
+      if (rp.r > rp.max || rp.a < 0.01) { ripples.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.ellipse(rp.x * W, rp.y * H, rp.r, rp.r * 0.35, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(170,235,245,' + rp.a.toFixed(3) + ')';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(rp.x * W, rp.y * H, rp.r * 0.6, rp.r * 0.21, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(170,235,245,' + (rp.a * 0.5).toFixed(3) + ')';
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  const hero = document.getElementById('hero');
+  new IntersectionObserver(entries => {
+    const visible = entries[0].isIntersecting;
+    if (visible && !running) { running = true; requestAnimationFrame(draw); }
+    else if (!visible) running = false;
+  }, { threshold: 0.05 }).observe(hero);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) running = false;
+    else if (hero.getBoundingClientRect().bottom > 0) { running = true; requestAnimationFrame(draw); }
+  });
+
+  requestAnimationFrame(draw);
+})();
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.timeline()
+  .fromTo('#hero-logo',
+    { autoAlpha: 0, y: -26, scale: 0.9, filter: 'blur(6px) drop-shadow(0 0 0 rgba(29,207,160,0))' },
+    { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px) drop-shadow(0 8px 30px rgba(29,207,160,0.25))', duration: 1.3, ease: 'power3.out', delay: 0.15 })
+  .to('#hero-logo', { filter: 'blur(0px) drop-shadow(0 4px 18px rgba(29,207,160,0.12))', duration: 1.4, ease: 'sine.inOut' }, '>-0.2');
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach((el, i) => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 85%',
+    onEnter: () => setTimeout(() => el.classList.add('in'), (i % 4) * 90)
+  });
+});
+
+const sectionIds = ['hero','pain','solution','benefits','proof','cta'];
+const nav = document.getElementById('dots-nav');
+sectionIds.forEach(id => {
+  const dot = document.createElement('a');
+  dot.href = '#' + id;
+  dot.className = 'dot';
+  dot.dataset.id = id;
+  nav.appendChild(dot);
+});
+const dots = nav.querySelectorAll('.dot');
+
+sectionIds.forEach(id => {
+  const el = document.getElementById(id);
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top center',
+    end: 'bottom center',
+    onToggle: self => {
+      if (self.isActive) {
+        dots.forEach(d => d.classList.remove('active'));
+        nav.querySelector('[data-id="' + id + '"]').classList.add('active');
+      }
+    }
+  });
+});
+
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+const cards = document.querySelectorAll('.solution-card');
+const ring = document.getElementById('solution-ring');
+const jDrop = document.getElementById('journey-drop');
+const stage = document.getElementById('solution-stage');
+ScrollTrigger.create({
+  trigger: '#solution',
+  start: 'top top',
+  end: 'bottom bottom',
+  scrub: true,
+  onUpdate: self => {
+    const p = self.progress;
+    const idx = Math.min(2, Math.floor(p * 3));
+    cards.forEach((c, i) => {
+      const active = i === idx;
+      c.classList.toggle('border-teal-400/60', active);
+      c.style.opacity = active ? '1' : '0.8';
+      c.style.filter = active ? 'brightness(1.05)' : 'brightness(0.85)';
+      const num = c.querySelector('.step-num');
+      num.classList.toggle('bg-teal-400', active);
+      num.classList.toggle('text-navy-950', active);
+    });
+    if (ring) ring.style.strokeDashoffset = 1006 - (1006 * p);
+
+    cards.forEach((c, i) => {
+      const img = c.querySelector('img');
+      if (!img) return;
+      const local = Math.max(-1, Math.min(1, p * 3 - i - 0.5));
+      img.style.transform = 'scale(1.12) translateY(' + (local * -3.2).toFixed(2) + '%)';
+    });
+
+    if (jDrop && stage) {
+      const travel = stage.clientHeight * 0.84;
+      const yEase = p * p * 0.35 + p * 0.65;
+      const y = yEase * travel;
+      const sway = Math.sin(p * Math.PI * 4) * 8 * (1 - p);
+      const stretch = 1 + Math.min(0.18, p * 0.5 * (1 - p) * 0.8);
+      jDrop.style.transform = 'translate(' + sway.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + (1 + p * 0.15).toFixed(3) + ') scaleY(' + stretch.toFixed(3) + ')';
+      const dirt = 1 - p;
+      jDrop.style.filter = 'sepia(' + (0.85 * dirt).toFixed(3) + ') hue-rotate(' + (-32 * dirt).toFixed(1) + 'deg) saturate(' + (1 + 0.9 * dirt).toFixed(3) + ') brightness(' + (1 - 0.5 * dirt).toFixed(3) + ') drop-shadow(0 6px 12px rgba(0,0,0,0.45))';
+
+      const t1 = document.getElementById('drop-trail-1');
+      const t2 = document.getElementById('drop-trail-2');
+      const speed = Math.min(1, 0.3 + p * 1.4);
+      if (t1) { t1.style.transform = 'translate(' + (sway * 0.7).toFixed(1) + 'px,' + Math.max(0, y - 34).toFixed(1) + 'px)'; t1.style.opacity = (0.55 * speed * (p > 0.02 && p < 0.97 ? 1 : 0)).toFixed(2); t1.style.filter = jDrop.style.filter; }
+      if (t2) { t2.style.transform = 'translate(' + (sway * 0.45).toFixed(1) + 'px,' + Math.max(0, y - 62).toFixed(1) + 'px)'; t2.style.opacity = (0.35 * speed * (p > 0.05 && p < 0.95 ? 1 : 0)).toFixed(2); t2.style.filter = jDrop.style.filter; }
+
+      const splash = document.getElementById('drop-splash');
+      if (splash) {
+        const sp = Math.max(0, (p - 0.93) / 0.07);
+        splash.style.opacity = (sp * (1 - sp * 0.35)).toFixed(2);
+        splash.style.transform = 'scale(' + (0.4 + sp * 0.9).toFixed(2) + ')';
+      }
+    }
+  }
+});
+
+const dropInner = document.getElementById('drop-inner');
+if (dropInner && window.matchMedia('(min-width:1024px)').matches) {
+  gsap.to('#drop-media', { y: -10, duration: 3.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+  gsap.timeline({ scrollTrigger: { trigger: '#pain', start: 'top 85%', end: 'top 15%', scrub: true } })
+    .to(dropInner, { autoAlpha: 0, scale: 0.8, y: -30, ease: 'none' });
+}
+
+document.querySelectorAll('.counter').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 90%',
+    once: true,
+    onEnter: () => {
+      const target = +el.dataset.target;
+      const liveRatePerHour = +el.dataset.liveRate || 0;
+      const LIVE_EPOCH = Date.UTC(2026, 6, 1);
+      const liveNow = () => target + Math.max(0, Date.now() - LIVE_EPOCH) / 3600000 * liveRatePerHour;
+      const endVal = liveRatePerHour ? liveNow() : target;
+      gsap.to({ val: 0 }, {
+        val: endVal,
+        duration: 2,
+        ease: 'power1.out',
+        onUpdate: function () {
+          el.textContent = Math.floor(this.targets()[0].val).toLocaleString('es-ES');
+        },
+        onComplete: () => {
+          if (!liveRatePerHour) return;
+          setInterval(() => {
+            el.textContent = Math.floor(liveNow()).toLocaleString('es-ES');
+          }, 300);
+        }
+      });
+    }
+  });
+});
+
+document.querySelectorAll('.parallax-bg').forEach(bg => {
+  gsap.fromTo(bg, { yPercent: -6 }, {
+    yPercent: 6, ease: 'none',
+    scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+});
+
+document.getElementById('cta-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  const fd = new FormData(form);
+  fd.append('_subject', 'Solicitud de llamada · ' + (fd.get('azienda') || ''));
+  fd.append('_template', 'table');
+  fd.append('_cc', fd.get('email'));
+  let ok = false;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/gerencia@satogreenenergy.com', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+    ok = r.ok;
+  } catch (err) { ok = false; }
+  const msg = document.getElementById('form-success');
+  msg.textContent = ok
+    ? 'Solicitud enviada. Te contactamos en 48h. Hemos enviado una copia a tu email.'
+    : 'No se pudo enviar automáticamente. Escríbenos a gerencia@satogreenenergy.com.';
+  form.classList.add('hidden');
+  msg.classList.remove('hidden');
+});
+
+(function () {
+  const overlay = document.getElementById('wizard-overlay');
+  const form = document.getElementById('wizard-form');
+  const steps = [...form.querySelectorAll('.wiz-step')];
+  const bar = document.getElementById('wiz-bar');
+  const pctEl = document.getElementById('wiz-pct');
+  const label = document.getElementById('wiz-step-label');
+  const btnBack = document.getElementById('wiz-back');
+  const btnNext = document.getElementById('wiz-next');
+  const footer = document.getElementById('wiz-footer');
+  const filesInput = document.getElementById('wiz-files');
+  const total = steps.length;
+  let cur = 0;
+  let protocol = '', stamp = '';
+
+  function open() { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; show(0); }
+  function close() { overlay.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('open-wizard').addEventListener('click', open);
+  const ctaOpen = document.getElementById('open-wizard-cta');
+  if (ctaOpen) ctaOpen.addEventListener('click', open);
+  document.getElementById('wizard-close').addEventListener('click', close);
+  overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+
+  function show(i) {
+    cur = i;
+    steps.forEach((s, k) => s.classList.toggle('hidden', k !== i));
+    document.getElementById('wiz-success').classList.add('hidden');
+    const pct = Math.round(((i + 1) / total) * 100);
+    bar.style.width = pct + '%';
+    pctEl.textContent = pct + '%';
+    label.textContent = 'Paso ' + (i + 1) + ' de ' + total + ' · ' + steps[i].dataset.title;
+    btnBack.disabled = i === 0;
+    btnNext.textContent = i === total - 1 ? 'Enviar solicitud' : 'Siguiente';
+    form.scrollTop = 0;
+  }
+
+  function validStep() {
+    let ok = true;
+    steps[cur].querySelectorAll('[required]').forEach(el => {
+      const valid = el.type === 'checkbox' ? el.checked : el.value.trim() !== '' && el.checkValidity();
+      el.classList.toggle('invalid', !valid);
+      if (el.type === 'checkbox') el.closest('.wiz-chk').style.borderColor = valid ? '' : '#e24b4a';
+      if (!valid) ok = false;
+    });
+    return ok;
+  }
+
+  btnBack.addEventListener('click', () => { if (cur > 0) show(cur - 1); });
+  btnNext.addEventListener('click', () => {
+    if (!validStep()) return;
+    if (cur < total - 1) { show(cur + 1); return; }
+    submit();
+  });
+
+  filesInput.addEventListener('change', () => {
+    const names = [...filesInput.files].map(f => f.name);
+    document.getElementById('wiz-files-list').textContent = names.length ? names.join(' · ') : '';
+  });
+
+  function collect() {
+    const data = {};
+    steps.forEach(s => {
+      s.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+        if (el.type === 'checkbox') {
+          if (el.name.endsWith('[]')) {
+            const key = el.name.slice(0, -2);
+            if (!data[key]) data[key] = [];
+            if (el.checked) data[key].push(el.value);
+          } else data[el.name] = el.checked ? 'Sí' : 'No';
+        } else data[el.name] = el.value.trim();
+      });
+    });
+    return data;
+  }
+
+  function buildPdf(data) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const W = doc.internal.pageSize.getWidth();
+    doc.setFillColor(7, 15, 13);
+    doc.rect(0, 0, W, 34, 'F');
+    doc.setTextColor(29, 207, 160);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.text('Sa.To Green Energy — Programa Water Credit', 14, 15);
+    doc.setTextColor(200, 220, 214);
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Ficha de inscripción · Protocolo digital', 14, 23);
+    doc.setTextColor(40, 40, 40);
+    let y = 44;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+    doc.text('Protocolo: ' + protocol, 14, y);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Fecha y hora: ' + stamp, 14, y + 6);
+    y += 16;
+    const sections = [
+      ['Empresa', ['razon_social','cuit_cif','sector','direccion','ciudad','pais','web']],
+      ['Referente', ['ref_nombre','ref_cargo','ref_email','ref_tel']],
+      ['Planta', ['planta_ubicacion','planta_superficie','planta_empleados','planta_turnos']],
+      ['Consumo de agua', ['fuente_agua','consumo_anual','coste_agua','vertido_anual','coste_vertido']],
+      ['Recuperación y reúso', ['recupera_actualmente','pct_recuperado','uso']],
+      ['Tecnología instalada', ['tec','monitoreo']],
+      ['Mensaje', ['mensaje']]
+    ];
+    const labels = {razon_social:'Razón social',cuit_cif:'CUIT/CIF',sector:'Sector',direccion:'Dirección',ciudad:'Ciudad/Provincia',pais:'País',web:'Web',ref_nombre:'Nombre',ref_cargo:'Cargo',ref_email:'Email',ref_tel:'Teléfono',planta_ubicacion:'Ubicación',planta_superficie:'Superficie (m²)',planta_empleados:'Empleados',planta_turnos:'Turnos',fuente_agua:'Fuente',consumo_anual:'Consumo anual (m³)',coste_agua:'Coste agua (€)',vertido_anual:'Vertido anual (m³)',coste_vertido:'Coste vertido (€)',recupera_actualmente:'Recupera actualmente',pct_recuperado:'% recuperado',uso:'Usos previstos',tec:'Tratamientos',monitoreo:'Monitorización',mensaje:'Mensaje'};
+    sections.forEach(([title, keys]) => {
+      if (y > 265) { doc.addPage(); y = 20; }
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+      doc.setTextColor(10, 143, 108);
+      doc.text(title, 14, y); y += 6;
+      doc.setTextColor(40, 40, 40);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+      keys.forEach(k => {
+        let v = data[k];
+        if (Array.isArray(v)) v = v.join(', ');
+        if (!v) return;
+        const lines = doc.splitTextToSize(labels[k] + ': ' + v, W - 28);
+        if (y + lines.length * 5 > 285) { doc.addPage(); y = 20; }
+        doc.text(lines, 14, y);
+        y += lines.length * 5;
+      });
+      y += 4;
+    });
+    doc.setFontSize(8); doc.setTextColor(120, 120, 120);
+    doc.text('Documento generado automáticamente · www.satogreenenergy.com · gerencia@satogreenenergy.com', 14, 290);
+    return doc;
+  }
+
+  let pdfDoc = null;
+  async function submit() {
+    protocol = 'WC-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    stamp = new Date().toLocaleString('es-ES');
+    const data = collect();
+    pdfDoc = buildPdf(data);
+    btnNext.disabled = true;
+    btnNext.textContent = 'Enviando…';
+    let mailOk = false;
+    try {
+      const fd = new FormData();
+      Object.entries(data).forEach(([k, v]) => fd.append(k, Array.isArray(v) ? v.join(', ') : v));
+      fd.append('_subject', 'Ficha Water Credit · ' + protocol + ' · ' + data.razon_social);
+      fd.append('_template', 'table');
+      fd.append('_cc', data.ref_email);
+      fd.append('protocolo', protocol);
+      fd.append('fecha', stamp);
+      const pdfBlob = pdfDoc.output('blob');
+      fd.append('attachment', new File([pdfBlob], protocol + '.pdf', { type: 'application/pdf' }));
+      [...filesInput.files].slice(0, 4).forEach((f, i) => fd.append('attachment' + (i + 2), f));
+      const r = await fetch('https://formsubmit.co/ajax/gerencia@satogreenenergy.com', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+      mailOk = r.ok;
+    } catch (err) { mailOk = false; }
+    steps.forEach(s => s.classList.add('hidden'));
+    footer.classList.add('hidden');
+    document.getElementById('wiz-success').classList.remove('hidden');
+    document.getElementById('wiz-protocol').textContent = protocol;
+    document.getElementById('wiz-timestamp').textContent = stamp;
+    document.getElementById('wiz-mail-note').textContent = mailOk
+      ? 'Se ha enviado una copia a ' + data.ref_email + ' y al equipo técnico de Sa.To.'
+      : 'El envío automático por email no está disponible en este momento: descarga el protocolo y envíalo a gerencia@satogreenenergy.com.';
+    bar.style.width = '100%';
+    pctEl.textContent = '100%';
+    label.textContent = 'Solicitud completada';
+    btnNext.disabled = false;
+  }
+
+  document.getElementById('wiz-download').addEventListener('click', () => {
+    if (pdfDoc) pdfDoc.save(protocol + '.pdf');
+  });
+})();
+
+(function () {
+  if (!window.matchMedia('(pointer:fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.pain-card').forEach(card => {
+    let raf = null;
+    card.addEventListener('mousemove', e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'translateY(-6px) perspective(800px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
+        raf = null;
+      });
+    });
+    card.addEventListener('mouseleave', () => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      card.style.transform = '';
+    });
+  });
+
+  const heroEl = document.getElementById('hero');
+  const dropInnerEl = document.getElementById('drop-inner');
+  if (heroEl && dropInnerEl) {
+    let hRaf = null;
+    heroEl.addEventListener('mousemove', e => {
+      if (hRaf) return;
+      hRaf = requestAnimationFrame(() => {
+        const nx = (e.clientX / innerWidth - 0.5) * 2;
+        const ny = (e.clientY / innerHeight - 0.5) * 2;
+        gsap.to(dropInnerEl, { x: nx * -10, rotationY: nx * 2.5, rotationX: ny * -2, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
+        hRaf = null;
+      });
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      gsap.to(dropInnerEl, { x: 0, rotationX: 0, rotationY: 0, duration: 1, ease: 'power3.out', overwrite: 'auto' });
+    });
+  }
+
+  document.querySelectorAll('.btn-primary').forEach(btn => {
+    let bRaf = null;
+    btn.addEventListener('mousemove', e => {
+      if (bRaf) return;
+      bRaf = requestAnimationFrame(() => {
+        const r = btn.getBoundingClientRect();
+        const mx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const my = (e.clientY - (r.top + r.height / 2)) / r.height;
+        btn.style.setProperty('--mx', (mx * 4).toFixed(1) + 'px');
+        btn.style.translate = (mx * 4).toFixed(1) + 'px ' + (my * 3 - 3).toFixed(1) + 'px';
+        bRaf = null;
+      });
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.translate = ''; });
+  });
+})();
+</script>
+
+</body>
+</html>
